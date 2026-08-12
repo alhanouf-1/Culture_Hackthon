@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مآثر | Ma'ather — مَملكة تُروى من أهلها</title>
+  <meta name="description" content="منصة رقمية تفاعلية لاكتشاف التنوع الثقافي والتراثي في المملكة العربية السعودية من خلال الخريطة والأكلات والحرف والألعاب والجواز.">
+
+  <!-- Master & Responsive Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇸🇦</text></svg>">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Header & Global Navigation
+       ========================================================================== -->
+  <header class="header">
+    <div class="header-container">
+      <a href="#" class="logo-group">
+        <img src="assets/images/logo.jpg" alt="شعار مآثر" class="site-logo-img">
+        <div class="logo-text">
+          <span class="logo-title" data-i18n="siteTitle">مآثر | Ma'ather</span>
+          <span class="logo-subtitle" data-i18n="siteSubtitle">مَملكة تُروى من أهلها</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#" class="nav-link active" data-i18n="navHome">الرئيسية</a></li>
+          <li><a href="#why-section" class="nav-link" data-i18n="navWhy">لماذا مآثر؟</a></li>
+          <li><a href="#explore-map-section" class="nav-link" data-i18n="navMap">الخريطة التفاعلية</a></li>
+          <li><a href="#games-section" class="nav-link" data-i18n="navGames">العب واكتشف 🎮</a></li>
+          <li><a href="#passport-section" class="nav-link" data-i18n="navPassport">جواز مآثر 🏆</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Language Switcher Button (AR | EN) -->
+        <button class="lang-switch-btn" id="lang-switch-btn">
+          English
+        </button>
+
+        <button class="search-trigger-btn">
+          <span>🔎</span>
+          <span data-i18n="btnSearch">اكتشف الثقافة</span>
+        </button>
+
+        <a href="#passport-section" class="passport-badge-btn">
+          <span>🏆</span>
+          <span id="header-xp-val">0 XP</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       Hero Section — شاشة البداية السينمائية
+       ========================================================================== -->
+  <section class="hero-section" id="hero-section">
+    <div class="hero-overlay-pattern"></div>
+    <div class="hero-content">
+      <img src="assets/images/logo.jpg" alt="شعار مآثر" class="hero-logo-img">
+
+      <div class="hero-badge-tag" data-i18n="heroBadge">
+        🇸🇦 منصة الثقافة والتنوع والتراث السعودي
+      </div>
+
+      <h1 class="hero-main-title" data-i18n="heroMainTitle">مآثر</h1>
+      <div class="hero-slogan" data-i18n="heroSlogan">مَملكة تُروى من أهلها</div>
+
+      <p class="hero-description" data-i18n="heroDesc">
+        اكتشف السعودية من تفاصيلها الصغيرة الأصيلة؛ من كلمات أهلها، إلى أكلاتها الشعبية، وحرفها اليدوية، وفنونها، وحكاياتها الموثقة.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn-primary-explore" id="btn-hero-explore" data-i18n="btnExplore">
+          ابدأ الاستكشاف 🗺️
+        </button>
+        <a href="#why-section" class="btn-secondary-video" data-i18n="btnLearnWhy">
+          تعرّف على الفكرة ✨
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Section 2: لماذا مآثر؟ (Why Ma'ather?)
+       ========================================================================== -->
+  <section class="why-maather-section" id="why-section">
+    <div class="section-header">
+      <span class="section-tag" data-i18n="whyTag">رؤية وفكرة المنصة</span>
+      <h2 class="section-title" data-i18n="whyTitle">السعودية ليست حكاية واحدة</h2>
+      <p class="section-subtitle" data-i18n="whySubtitle">
+        لكل منطقة صوتها الخاشع، ومذاقها الفريد، وحرفها التي صقلها الزمن، وفنونها وحكاياتها الأصيلة. تجمع منصة مآثر هذه التفاصيل في رحلة استكشاف ممتعة.
+      </p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon-box">💬</div>
+        <h3 class="why-card-title" data-i18n="whyCard1Title">كلمة ولهجة</h3>
+        <p class="why-card-text" data-i18n="whyCard1Text">كلمات وعبارات محلية موثقة تعكس تنوع لهجات مناطق المملكة ثنائية اللغة.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon-box">🍲</div>
+        <h3 class="why-card-title" data-i18n="whyCard2Title">مذاق أصيل</h3>
+        <p class="why-card-text" data-i18n="whyCard2Text">أكلات وأطباق شعبية ارتبطت بالمناسبات والكرم وقصص المكونات والتحضير.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon-box">🧵</div>
+        <h3 class="why-card-title" data-i18n="whyCard3Title">حرفة وتراث</h3>
+        <p class="why-card-text" data-i18n="whyCard3Text">حرف وصناعات يدوية مسجلة في قائمة اليونسكو صُنعت بأيدي أبناء وبنات الوطن.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon-box">📖</div>
+        <h3 class="why-card-title" data-i18n="whyCard4Title">حكاية وأثر</h3>
+        <p class="why-card-text" data-i18n="whyCard4Text">قصص وأمثال وحكايات شعبية موثقة تروي ذاكرة المكان وتاريخ التأسيس.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Section 3: أثر اليوم ✦ (Effect of the Day)
+       ========================================================================== -->
+  <section class="effect-of-day-section" id="effect-of-day-section">
+    <div class="effect-card-container">
+      <div>
+        <div class="effect-badge-header" data-i18n="effectHeader">
+          ✦ أثر اليوم — اكتشاف ثقافي مميز
+        </div>
+        <h2 class="effect-item-title" id="effect-item-title">الكبيبة الحائلية الأصيلة</h2>
+        <p class="effect-item-desc" id="effect-item-desc">
+          سيدة المائدة الحائلية في الشتاء، المصنوعة من ورق العنب المحشو بالأرز واللحم والمبهرة بالسارار الحائلي.
+        </p>
+
+        <div class="effect-meta-tags">
+          <span class="effect-meta-tag" id="effect-city-tag">📍 حائل</span>
+          <span class="effect-meta-tag" id="effect-cat-tag">🍲 مذاقها</span>
+          <span class="effect-meta-tag" data-i18n="verifiedContent">✓ محتوى موثق</span>
+        </div>
+
+        <button class="btn-discover-story" id="btn-effect-discover" data-i18n="btnDiscoverStory">
+          اكتشف الحكاية كاملة ←
+        </button>
+      </div>
+
+      <div class="effect-image-wrap">
+        <img id="effect-item-img" src="assets/images/hail/food/food-01.png" alt="أثر اليوم" onerror="this.style.display='none'" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Section 4: الخريطة التفاعلية 🗺️ (Interactive KSA Map)
+       ========================================================================== -->
+  <section class="map-section" id="explore-map-section">
+    <div class="section-header">
+      <span class="section-tag" data-i18n="mapTag">قلب تجربة الاستكشاف</span>
+      <h2 class="section-title" data-i18n="mapTitle">استكشف السعودية</h2>
+      <p class="section-subtitle" data-i18n="mapSubtitle">
+        من هنا تبدأ الحكاية... اختر إحدى الوجهات الخمس المكتملة في الـMVP لتنتقل فوراً إلى روح المدينة وثقافتها.
+      </p>
+    </div>
+
+    <div class="map-container-wrapper">
+      <div class="saudi-map-svg-container" id="saudi-map-container">
+        <!-- Rendered via map.js -->
+      </div>
+
+      <div class="map-tooltip" id="map-tooltip"></div>
+
+      <div class="map-legend">
+        <div class="legend-item">
+          <span class="legend-dot active"></span>
+          <span data-i18n="mapLegendActive">الوجهات الخمس المتاحة بالـMVP (حائل، الرياض، جدة، العلا، عسير)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot neutral"></span>
+          <span data-i18n="mapLegendFuture">وجهات قادمة في الإصدارات المستقبليّة</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Section 5: تجربة المنطقة (Region Hub & Word of the Place)
+       ========================================================================== -->
+  <section class="region-experience-section" id="region-experience-section">
+    <div style="max-width: 1250px; margin: 0 auto;">
+      <!-- Hero Regional Banner -->
+      <div class="region-hero-banner">
+        <img src="assets/images/hail/hero/hail-main.png" alt="Region Banner" id="region-banner-bg" class="region-hero-bg" onerror="this.style.display='none'" />
+        <div class="region-hero-overlay">
+          <button class="btn-back-to-map" id="btn-back-to-map" data-i18n="btnBackToMap">
+            ← العودة للخريطة
+          </button>
+          <span class="region-title-tag" id="region-tag">روح حائل 🇸🇦</span>
+          <h1 class="region-main-name" id="region-main-name">حائل</h1>
+          <p class="region-description-text" id="region-desc-text">
+            عروس الشمال، موطن حاتم الطائي وشعار الكرم الأبدي، أحضان جبال أجا وسلمى والنقوش الصخرية العالمية.
+          </p>
+        </div>
+      </div>
+
+      <!-- Word of the Place 💬 (كلمة من المكان — نصية 100%) -->
+      <div id="sound-of-place-container">
+        <!-- Rendered dynamically via cities.js -->
+      </div>
+
+      <!-- 7 Cultural Categories Filter -->
+      <div class="section-header" style="margin-bottom: 2rem;">
+        <span class="section-tag" data-i18n="whyTag">استعراض الموروث الثقافي</span>
+        <h2 class="section-title" data-i18n="cultureTitle">اكتشف ثقافتها</h2>
+      </div>
+
+      <nav class="cultural-categories-nav" id="categories-filter-nav">
+        <!-- Rendered dynamically via cities.js -->
+      </nav>
+
+      <!-- Editorial Culture Grid -->
+      <div class="culture-editorial-grid" id="culture-editorial-grid">
+        <!-- Rendered dynamically via cities.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Section 6: الألعاب الثقافية 🎮 (Cultural Minigames)
+       ========================================================================== -->
+  <section class="games-section" id="games-section">
+    <div class="section-header">
+      <span class="section-tag" data-i18n="gamesTag">التفاعل والتعليم الممتع</span>
+      <h2 class="section-title" data-i18n="gamesTitle">العب واكتشف 🎮</h2>
+      <p class="section-subtitle" data-i18n="gamesSubtitle">
+        اختبر معلوماتك في الأكلات والعبارات والحرف التراثية، واكسب +10 XP لشحذ جواز مآثر الخاص بك!
+      </p>
+    </div>
+
+    <!-- Games Navigation Tabs -->
+    <div class="games-tab-nav">
+      <button class="game-tab-btn active" data-game="guess_dish" data-i18n="gameTab1">
+        🍲 خمن الأكلة
+      </button>
+      <button class="game-tab-btn" data-game="listen_phrase" data-i18n="gameTab2">
+        💬 خمّن المعنى
+      </button>
+      <button class="game-tab-btn" data-game="which_region" data-i18n="gameTab3">
+        🗺️ من أي منطقة؟
+      </button>
+      <button class="game-tab-btn" data-game="match_it" data-i18n="gameTab4">
+        🧩 طابقها
+      </button>
+    </div>
+
+    <!-- Game Arena Container -->
+    <div class="game-arena-container">
+      <div class="game-score-header">
+        <div class="game-current-title" data-i18n="gamesTitle">تحدي الموروث الشعبي</div>
+        <div class="xp-score-badge">
+          <span>🏆</span>
+          <span data-i18n="xpRewardLabel">مكافأة الإجابة: +10 XP</span>
+        </div>
+      </div>
+
+      <div id="game-question-arena">
+        <!-- Rendered dynamically via games.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Section 7: جواز مآثر 🏆 (Digital Passport & Gamification)
+       ========================================================================== -->
+  <section class="passport-section" id="passport-section">
+    <div class="section-header">
+      <span class="section-tag" data-i18n="passportTag">سجل الرحلة الشرفية</span>
+      <h2 class="section-title" data-i18n="passportTitle">جواز مآثر 🏆</h2>
+      <p class="section-subtitle" data-i18n="passportSubtitle">
+        كل وجهة تستكشفها تترك أثرًا وختماً في جوازك الرقمي وتزيد من مستواك الثقافي.
+      </p>
+    </div>
+
+    <div class="passport-book-wrapper">
+      <div class="passport-watermark">مآثر</div>
+
+      <div class="passport-header">
+        <div class="passport-title-group">
+          <span class="passport-icon-large">🛂</span>
+          <div>
+            <h2 class="passport-main-title" data-i18n="passportTitle">جواز مآثر الرقمي</h2>
+            <div class="passport-subtext" data-i18n="passportSubtext">وثيقة المستكشف العربي لسردية المملكة</div>
+          </div>
+        </div>
+
+        <div style="text-align: left;">
+          <div style="font-size: 0.85rem; color: #E6C594;">المملكة العربية السعودية</div>
+          <div style="font-weight: 800; color: #E5C158; font-size: 1.1rem;" data-i18n="passportMvpTag">إصدار التأسيس MVP</div>
+        </div>
+      </div>
+
+      <div class="user-xp-status-card">
+        <div class="xp-level-info">
+          <div class="current-level-title" id="passport-level-title">المستوى: مستكشف</div>
+          <div class="xp-points-count" id="passport-xp-points">0 XP</div>
+        </div>
+        <div class="xp-progress-bar-bg">
+          <div class="xp-progress-fill" id="passport-progress-fill"></div>
+        </div>
+      </div>
+
+      <h3 class="stamps-section-title" data-i18n="stampsTitle">أختام الوجهات المكتشفة</h3>
+      <div class="passport-stamps-grid" id="passport-stamps-container">
+        <!-- Rendered dynamically via passport.js -->
+      </div>
+
+      <div class="badges-shelf-section">
+        <h3 class="stamps-section-title" style="font-size: 1.25rem;" data-i18n="badgesTitle">الشارات والأوسمة الثقافية المكتسبة</h3>
+        <div class="badges-grid" id="passport-badges-container">
+          <!-- Rendered dynamically via passport.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Modals & Drawers
+       ========================================================================== -->
+  <div class="modal-overlay" id="cultural-modal-overlay">
+    <div class="cultural-detail-modal-box" id="cultural-modal-box">
+      <!-- Injected via culture.js -->
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="search-modal-overlay">
+    <div class="cultural-detail-modal-box" style="max-width: 800px; padding: 2rem;">
+      <button class="btn-close-modal" onclick="MaatherSearch.closeSearch()">✕</button>
+
+      <div style="margin-bottom: 2rem; text-align: center;">
+        <h2 style="font-size: 2rem; color: #0C3B2E; margin-bottom: 0.5rem;" data-i18n="searchTitle">🔎 اكتشف الثقافة السعودية</h2>
+        <p style="color: #5C6B64;" data-i18n="searchSubtitle">ابحث عن الأكلات، الحرف، اللهجات، الفنون، التراث، أو الحكايات...</p>
+      </div>
+
+      <div style="position: relative; margin-bottom: 2rem;">
+        <input type="text" id="global-search-input" data-i18n="searchPlaceholder" placeholder="اكتب اسم طبق، حرفة، لهجة، أو مدينة (مثلاً: جريش، كبيبة، حائل)..." 
+               style="width: 100%; padding: 1.2rem 1.5rem; font-size: 1.1rem; border-radius: 9999px; border: 2px solid #C5A059; background: #FAF6EE; font-family: inherit; outline: none;">
+      </div>
+
+      <div id="search-results-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem; max-height: 50vh; overflow-y: auto;">
+        <!-- Injected via search.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Footer Section
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div>
+        <img src="assets/images/logo.jpg" alt="شعار مآثر" class="footer-logo-img">
+        <h2 class="footer-brand-title" data-i18n="siteTitle">مآثر | Ma'ather</h2>
+        <p class="footer-brand-desc" data-i18n="footerBrandDesc">
+          منصة رقمية تفاعلية تهدف إلى تعريف المستخدم بالتنوع الثقافي في المملكة العربية السعودية من خلال الخريطة، الأكلات، الحرف، الفنون، اللهجات، والتراث الحكائي.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="footer-links-title" data-i18n="footerQuickLinks">روابط سريعة</h3>
+        <ul class="footer-links-list">
+          <li><a href="#hero-section" data-i18n="navHome">الرئيسية</a></li>
+          <li><a href="#why-section" data-i18n="navWhy">لماذا مآثر؟</a></li>
+          <li><a href="#explore-map-section" data-i18n="navMap">استكشف خريطة السعودية</a></li>
+          <li><a href="#games-section" data-i18n="navGames">الألعاب الثقافية</a></li>
+          <li><a href="#passport-section" data-i18n="navPassport">جواز مآثر الرقمي</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-links-title" data-i18n="whyTag">التوثيق والمصداقية</h3>
+        <p style="font-size: 0.9rem; color: rgba(250,246,238,0.8); line-height: 1.6;" data-i18n="footerVerificationNote">
+          ✓ جميع محتويات مآثر مستندة إلى المصادر التراثية المعتمدة من هيئة التراث ووزارة الثقافة ودارة الملك عبدالعزيز. 🇸🇦
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar" data-i18n="footerCopyright">
+      مآثر — مَملكة تُروى من أهلها © 2026. جميع الحقوق محفوظة. 🇸🇦
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/passport.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/cities.js"></script>
+  <script src="js/culture.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

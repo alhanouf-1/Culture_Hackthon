@@ -1,0 +1,74 @@
+/* ==========================================================================
+   مآثر | Ma'ather — Responsive & Mobile Adaptations
+   ========================================================================== */
+
+@media (max-width: 992px) {
+  .header-container {
+    padding: 0 0.5rem;
+  }
+  
+  .nav-links {
+    display: none; /* Mobile menu can toggle or simplify */
+  }
+  
+  .effect-card-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .effect-image-wrap {
+    order: -1;
+  }
+  
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .region-hero-banner {
+    height: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 6rem 1.25rem 3rem;
+  }
+
+  .hero-main-title {
+    font-size: 2.75rem;
+  }
+
+  .hero-slogan {
+    font-size: 1.5rem;
+  }
+
+  .sound-translations {
+    grid-template-columns: 1fr;
+  }
+
+  .passport-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .passport-stamps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-primary-explore, .btn-secondary-video {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .passport-stamps-grid {
+    grid-template-columns: 1fr;
+  }
+}
