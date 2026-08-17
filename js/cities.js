@@ -18,22 +18,59 @@ const MaatherCities = (function () {
       const regionSection = document.getElementById('region-experience-section');
       if (!regionSection) return;
 
-      const res = await fetch(`/api/cities/${cityId}`);
-      const data = await res.json();
+      let cityData = null;
 
-      if (data.status === 'success' && data.city) {
-        currentCityData = data.city;
+      // 1. Try backend API fetch
+      try {
+        const res = await fetch(`/api/cities/${cityId}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.status === 'success' && data.city) {
+            cityData = data.city;
+          }
+        }
+      } catch (e) {
+        // API fetch not available
+      }
+
+      // 2. Try static JSON fetch
+      if (!cityData) {
+        try {
+          const res = await fetch('backend/data/maather_data.json');
+          if (res.ok) {
+            const allData = await res.json();
+            if (allData && allData.cities) {
+              cityData = allData.cities.find(c => c.id === cityId);
+            }
+          }
+        } catch (e) {
+          // Local fetch not available
+        }
+      }
+
+      // 3. Fallback to embedded MAATHER_DATA
+      if (!cityData && typeof window !== 'undefined' && window.MAATHER_DATA && window.MAATHER_DATA.cities) {
+        cityData = window.MAATHER_DATA.cities.find(c => c.id === cityId);
+      }
+
+      if (cityData) {
+        currentCityData = cityData;
         activeCategory = 'all';
         renderRegionView();
 
         regionSection.classList.add('active');
-        regionSection.scrollIntoView({ behavior: 'smooth' });
+
+        requestAnimationFrame(() => {
+          regionSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
 
         window.location.hash = cityId;
 
         if (typeof MaatherPassport !== 'undefined') {
           MaatherPassport.discoverCity(cityId);
         }
+      } else {
+        console.error('Could not load city data for ID:', cityId);
       }
     } catch (err) {
       console.error('Error fetching city data:', err);
@@ -56,6 +93,7 @@ const MaatherCities = (function () {
     const descText = lang === 'en' ? (city.description_en || city.description) : city.description;
 
     if (bannerBg) {
+      bannerBg.style.display = 'block';
       bannerBg.src = city.hero_image || city.banner_image;
       bannerBg.alt = lang === 'en' ? (city.hero_image_alt_en || nameText) : (city.hero_image_alt || nameText);
     }

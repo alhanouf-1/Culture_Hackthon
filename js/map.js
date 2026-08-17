@@ -85,7 +85,8 @@ const MaatherMap = (function () {
           const c = ACTIVE_CITIES[id];
           const cityName = lang === 'en' ? c.name_en : c.name_ar;
           return `
-            <g class="map-pin active-pin" data-city-id="${id}" transform="translate(${c.x}, ${c.y})">
+            <g class="map-pin active-pin" data-city-id="${id}" transform="translate(${c.x}, ${c.y})" role="button" tabindex="0" aria-label="${cityName}">
+              <rect class="map-pin-hitbox" x="-50" y="-45" width="100" height="70" fill="rgba(0,0,0,0.001)" pointer-events="all" cursor="pointer" />
               <circle class="map-pin-pulse" r="18" fill="rgba(197, 160, 89, 0.4)" />
               <circle class="map-pin-badge" r="10" />
               <text x="0" y="-18" class="map-pin-label">${cityName}</text>
@@ -104,6 +105,7 @@ const MaatherMap = (function () {
     activePins.forEach(pin => {
       const cityId = pin.getAttribute('data-city-id');
       const cityData = ACTIVE_CITIES[cityId];
+      if (!cityData) return;
       const title = lang === 'en' ? cityData.name_en : cityData.name_ar;
       const desc = lang === 'en' ? cityData.desc_en : cityData.desc_ar;
 
@@ -115,10 +117,21 @@ const MaatherMap = (function () {
         hideTooltip();
       });
 
-      pin.addEventListener('click', () => {
+      const handleCityClick = (e) => {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
         hideTooltip();
         if (typeof MaatherCities !== 'undefined' && MaatherCities.openRegion) {
           MaatherCities.openRegion(cityId);
+        }
+      };
+
+      pin.addEventListener('click', handleCityClick);
+      pin.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          handleCityClick(e);
         }
       });
     });

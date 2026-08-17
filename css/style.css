@@ -666,12 +666,30 @@ html[lang="en"] .logo-title {
 
 /* Map Pins */
 .map-pin {
-  cursor: pointer;
   transition: var(--transition-normal);
+}
+
+.map-pin.active-pin {
+  cursor: pointer;
+}
+
+.map-pin.active-pin * {
+  cursor: pointer;
+}
+
+.map-pin.neutral-pin {
+  cursor: default;
+}
+
+.map-pin-hitbox {
+  pointer-events: all;
+  fill: rgba(0, 0, 0, 0.001);
+  cursor: pointer;
 }
 
 .map-pin-pulse {
   animation: pulse-ring 2s infinite;
+  cursor: pointer;
 }
 
 @keyframes pulse-ring {
@@ -686,7 +704,9 @@ html[lang="en"] .logo-title {
   font-size: 14px;
   fill: var(--clr-green-dark);
   text-anchor: middle;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: var(--transition-fast);
 }
 
 html[lang="en"] .map-pin-label {
@@ -697,11 +717,18 @@ html[lang="en"] .map-pin-label {
   fill: var(--clr-gold);
   stroke: var(--clr-white);
   stroke-width: 2;
+  cursor: pointer;
+  transition: var(--transition-fast);
 }
 
-.map-pin:hover .map-pin-badge {
+.map-pin.active-pin:hover .map-pin-badge {
   fill: var(--clr-terracotta);
-  transform: scale(1.15);
+  transform: scale(1.2);
+}
+
+.map-pin.active-pin:hover .map-pin-label {
+  fill: var(--clr-terracotta);
+  font-weight: 900;
 }
 
 /* Floating Map Tooltip */

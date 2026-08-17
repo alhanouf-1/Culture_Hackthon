@@ -5,7 +5,7 @@ from routes.cities import cities_bp
 from routes.culture import culture_bp
 from routes.search import search_bp
 
-FRONTEND_FOLDER = os.path.join(os.path.dirname(__file__), '..', 'frontend')
+FRONTEND_FOLDER = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 app = Flask(__name__, static_folder=FRONTEND_FOLDER, static_url_path='')
 CORS(app)

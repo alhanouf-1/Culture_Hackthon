@@ -21,11 +21,39 @@ const MaatherCulture = (function () {
     if (!modalOverlay || !modalContentBox) return;
 
     try {
-      const res = await fetch(`/api/culture/${itemId}`);
-      const data = await res.json();
+      let cultureItem = null;
 
-      if (data.status === 'success' && data.item) {
-        renderModalContent(data.item);
+      // 1. Try API fetch
+      try {
+        const res = await fetch(`/api/culture/${itemId}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.status === 'success' && data.item) {
+            cultureItem = data.item;
+          }
+        }
+      } catch (e) {
+        // API not available
+      }
+
+      // 2. Fallback to MAATHER_DATA
+      if (!cultureItem && typeof window !== 'undefined' && window.MAATHER_DATA && window.MAATHER_DATA.cities) {
+        for (let city of window.MAATHER_DATA.cities) {
+          if (city.culture) {
+            for (let catKey of Object.keys(city.culture)) {
+              const found = city.culture[catKey].find(i => i.id === itemId);
+              if (found) {
+                cultureItem = found;
+                break;
+              }
+            }
+          }
+          if (cultureItem) break;
+        }
+      }
+
+      if (cultureItem) {
+        renderModalContent(cultureItem);
         modalOverlay.classList.add('active');
 
         if (typeof MaatherPassport !== 'undefined') {
